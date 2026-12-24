@@ -1,17 +1,10 @@
 import React, { forwardRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LocalStorageKey } from 'enums/storage';
+import { useNavigate } from 'react-router-dom';
 
 import { RouteID } from 'routes';
 
 import Button, { type ButtonProps, buttonVariants } from 'components/ui/Button';
-import { createMessageToast } from 'components/ui/ToastContainer';
-
-import settings from 'settings';
-
-import Telegram from 'assets/icons/telegram.svg';
-
-import { UsersService } from 'api';
 
 import reverse from 'utils/reverse';
 
@@ -20,38 +13,16 @@ export { buttonVariants as loginButtonVariants };
 export interface LoginButtonProps extends Omit<ButtonProps, 'variant' | 'children'> {}
 
 const LoginButton = forwardRef<HTMLButtonElement, LoginButtonProps>((props, ref) => {
-  const { t, i18n } = useTranslation('components', { keyPrefix: 'loginButton' });
-
-  async function handleClick(): Promise<void> {
-    const { data, error } = await UsersService.postUserLoginInit();
-
-    if (error || !data) {
-      createMessageToast({
-        message: t('messages.loginInit.error'),
-        level: 'error',
-      });
-      return;
-    }
-
-    const redirectURI: string = window.location.origin + reverse(RouteID.Login);
-
-    const params = new URLSearchParams({
-      response_type: 'code',
-      scope: 'openid profile telegram:bot_access',
-      client_id: settings.TELEGRAM_LOGIN_CLIENT_ID.toString(),
-      code_challenge: data.code_challenge,
-      code_challenge_method: 'S256',
-      redirect_uri: redirectURI,
-      lang: i18n.language,
-    });
-
-    localStorage.setItem(LocalStorageKey.TelegramLoginRedirectURI, redirectURI);
-    window.location.href = `https://oauth.telegram.org/auth?${params.toString()}`;
-  }
+  const { t } = useTranslation('components', { keyPrefix: 'loginButton' });
+  const navigate = useNavigate();
 
   return (
-    <Button {...props} ref={ref} variant='dark' onClick={handleClick}>
-      <Telegram />
+    <Button
+      {...props}
+      ref={ref}
+      variant='dark'
+      onClick={() => navigate(reverse(RouteID.Login))}
+    >
       {t('text')}
     </Button>
   );

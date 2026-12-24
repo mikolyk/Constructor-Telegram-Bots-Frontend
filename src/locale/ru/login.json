@@ -3,7 +3,31 @@
     "userLogin": {
       "error": "Не удалось пройти авторизацию по неизвестной причине.",
       "success": "Успешная авторизация."
+    },
+    "emailLogin": {
+      "empty": "Введите email и пароль.",
+      "error": "Неверный email или пароль.",
+      "success": "Вы успешно вошли в аккаунт."
+    },
+    "emailRegister": {
+      "error": "Не удалось зарегистрироваться.",
+      "success": "Аккаунт создан, вы вошли в аккаунт."
+    },
+    "telegramLogin": {
+      "error": "Не удалось начать вход через Telegram."
     }
   },
-  "title": "Авторизация"
+  "title": "Авторизация",
+  "emailForm": {
+    "loginTitle": "Вход в аккаунт",
+    "registerTitle": "Регистрация",
+    "emailPlaceholder": "Email",
+    "passwordPlaceholder": "Пароль (минимум 8 символов)",
+    "loginButton": "Войти",
+    "registerButton": "Зарегистрироваться",
+    "toRegister": "Нет аккаунта? Зарегистрироваться",
+    "toLogin": "Уже есть аккаунт? Войти",
+    "or": "или",
+    "telegramButton": "Войти через Telegram"
+  }
 }

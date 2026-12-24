@@ -45,7 +45,7 @@ function HeaderButtons({ className, ...props }: HeaderButtonsProps): ReactElemen
           <UserDropdown user={user} />
           {telegramBot && <TelegramBotDropdown telegramBot={telegramBot} />}
         </>
-      ) : login === undefined ? (
+      ) : login === undefined || login.telegramSuccess === null ? (
         <LoginButton />
       ) : (
         <Button variant='dark' disabled>

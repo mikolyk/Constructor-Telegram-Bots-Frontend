@@ -3,7 +3,31 @@
     "userLogin": {
       "error": "Не вдалося пройти авторизацію з невідомих причин.",
       "success": "Успішна авторизація."
+    },
+    "emailLogin": {
+      "empty": "Введіть email і пароль.",
+      "error": "Невірний email або пароль.",
+      "success": "Ви успішно увійшли в акаунт."
+    },
+    "emailRegister": {
+      "error": "Не вдалося зареєструватися.",
+      "success": "Акаунт створено, ви увійшли в акаунт."
+    },
+    "telegramLogin": {
+      "error": "Не вдалося почати вхід через Telegram."
     }
   },
-  "title": "Авторизація"
+  "title": "Авторизація",
+  "emailForm": {
+    "loginTitle": "Вхід в акаунт",
+    "registerTitle": "Реєстрація",
+    "emailPlaceholder": "Email",
+    "passwordPlaceholder": "Пароль (мінімум 8 символів)",
+    "loginButton": "Увійти",
+    "registerButton": "Зареєструватися",
+    "toRegister": "Немає акаунта? Зареєструватися",
+    "toLogin": "Вже є акаунт? Увійти",
+    "or": "або",
+    "telegramButton": "Увійти через Telegram"
+  }
 }

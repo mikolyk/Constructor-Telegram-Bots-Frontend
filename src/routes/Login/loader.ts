@@ -3,7 +3,7 @@ import { LocalStorageKey } from 'enums/storage';
 import { UsersService } from 'api';
 
 export interface LoaderData {
-  success: boolean;
+  telegramSuccess: boolean | null;
 }
 
 async function loader(): Promise<LoaderData> {
@@ -13,7 +13,7 @@ async function loader(): Promise<LoaderData> {
   );
 
   if (!code || !redirectURI) {
-    return { success: false };
+    return { telegramSuccess: null };
   }
 
   const { data } = await UsersService.postUserLogin({
@@ -25,7 +25,7 @@ async function loader(): Promise<LoaderData> {
     window.localStorage.setItem(LocalStorageKey.AccessToken, data.access_token);
   }
 
-  return { success: Boolean(data) };
+  return { telegramSuccess: Boolean(data) };
 }
 
 export default loader;

@@ -3,7 +3,31 @@
     "userLogin": {
       "error": "Failed to authorize for an unknown reason.",
       "success": "You have successfully logged in."
+    },
+    "emailLogin": {
+      "empty": "Enter your email and password.",
+      "error": "Invalid email or password.",
+      "success": "You have successfully logged in."
+    },
+    "emailRegister": {
+      "error": "Failed to register.",
+      "success": "Account created and you are now logged in."
+    },
+    "telegramLogin": {
+      "error": "Failed to start Telegram login."
     }
   },
-  "title": "Authorization"
+  "title": "Authorization",
+  "emailForm": {
+    "loginTitle": "Sign in",
+    "registerTitle": "Sign up",
+    "emailPlaceholder": "Email",
+    "passwordPlaceholder": "Password (at least 8 characters)",
+    "loginButton": "Sign in",
+    "registerButton": "Sign up",
+    "toRegister": "No account? Sign up",
+    "toLogin": "Already have an account? Sign in",
+    "or": "or",
+    "telegramButton": "Login via Telegram"
+  }
 }
