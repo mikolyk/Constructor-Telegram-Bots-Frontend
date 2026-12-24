@@ -4,7 +4,7 @@ import ErrorBoundary from './ErrorBoundary';
 
 export enum RouteID {
   Root = 'root',
-  Login = 'login',
+  Login = 'signin',
   Home = 'home',
   Instruction = 'instruction',
   Legal = 'legal',

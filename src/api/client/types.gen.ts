@@ -11946,7 +11946,7 @@ export type UsersPostUserLoginData = {
   body: UserLoginRequest;
   path?: never;
   query?: never;
-  url: '/api/users/login/';
+  url: '/api/users/auth-telegram/';
 };
 
 export type UsersPostUserLoginErrors = {
@@ -11972,7 +11972,7 @@ export type UsersPostUserLoginInitData = {
   body?: never;
   path?: never;
   query?: never;
-  url: '/api/users/login-init/';
+  url: '/api/users/auth-init/';
 };
 
 export type UsersPostUserLoginInitErrors = {

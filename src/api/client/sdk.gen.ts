@@ -3448,7 +3448,7 @@ export class UsersService {
       UsersPostUserLoginErrors,
       ThrowOnError
     >({
-      url: '/api/users/login/',
+      url: '/api/users/auth-telegram/',
       ...options,
       headers: {
         'Content-Type': 'application/json',
@@ -3468,7 +3468,7 @@ export class UsersService {
       UsersPostUserLoginInitResponses,
       UsersPostUserLoginInitErrors,
       ThrowOnError
-    >({ url: '/api/users/login-init/', ...options });
+    >({ url: '/api/users/auth-init/', ...options });
   }
 
   public static deleteUser<ThrowOnError extends boolean = false>(

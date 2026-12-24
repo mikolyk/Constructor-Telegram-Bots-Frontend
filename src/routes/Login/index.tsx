@@ -41,7 +41,7 @@ async function getErrorMessage(response: Response, fallback: string): Promise<st
 }
 
 function Login(): ReactElement {
-  const { t, i18n } = useTranslation<`${RouteID.Login}`, any>('login');
+  const { t, i18n } = useTranslation<`${RouteID.Login}`, any>('signin');
 
   const login = useLoginLoaderData();
 
@@ -86,7 +86,7 @@ function Login(): ReactElement {
 
     try {
       const response = await fetch(
-        `/api/users/${mode === 'login' ? 'login-email' : 'register-email'}/`,
+        `/api/users/${mode === 'login' ? 'email-auth' : 'register-email'}/`,
         {
           method: 'POST',
           headers: {
