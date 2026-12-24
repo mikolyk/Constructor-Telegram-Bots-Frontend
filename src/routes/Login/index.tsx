@@ -105,7 +105,7 @@ function Login(): ReactElement {
         );
         createMessageToast({
           message:
-            mode === 'login' && response.status === 401
+            mode === 'login' && (response.status === 401 || response.status === 403)
               ? fallback
               : await getErrorMessage(response, fallback),
           level: 'error',
